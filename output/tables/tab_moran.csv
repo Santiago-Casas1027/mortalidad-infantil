@@ -1,0 +1,5 @@
+"Neighbors","Variable","I","p"
+"5 nearest","log(IMR)",0.674,4.3e-71
+"5 nearest","Model residuals",0.226,6.6e-10
+"Within 1,000 km","log(IMR)",0.676,1.2e-38
+"Within 1,000 km","Model residuals",0.196,6.6e-05
