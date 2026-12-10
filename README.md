@@ -1,12 +1,13 @@
 # Variables associated with infant mortality: a regression analysis
 
 Final project for *Lenguajes Estadísticos*, Universidad Nacional de Colombia (2026).
-Authors: Santiago Casas Moreno and Sergio Carrillo Cabrera. Original analysis code by Edwin Alvarez.
+Authors: Santiago Casas Moreno, Sergio Carrillo Cabrera and Danna Lesley Cruz Reyes. Original analysis code by Edwin Alvarez.
 
 We model the infant mortality rate (IMR) of 237 countries and areas with demographic
 indicators from the UN *World Population Prospects 2024* (medium variant). The main model is
 a multiple linear regression for log(IMR) in 2019; its predictive performance is compared with
-a random forest (`ranger`) and a persistence baseline, and the model is contrasted with the UN
+a random forest (`ranger`) and a persistence baseline in a conditional evaluation (models trained in
+2000 or 2010 and applied to the predictors observed in 2019), and the model is contrasted with the UN
 projections for 2024–2100.
 
 ## Repository structure
