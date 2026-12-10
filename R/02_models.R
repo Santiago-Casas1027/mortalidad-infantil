@@ -81,7 +81,11 @@ cat(sprintf("n = %d | R2 = %.3f | R2 ajustado = %.3f | sigma = %.3f | F = %.1f (
             nrow(d19), sf_$r.squared, sf_$adj.r.squared, sf_$sigma,
             fs[["value"]], fs[["numdf"]], fs[["dendf"]],
             pf(fs[["value"]], fs[["numdf"]], fs[["dendf"]], lower.tail = FALSE)))
-cat("Efecto típico del error: +/-", round(100 * (exp(sf_$sigma) - 1)), "%\n")
+# Una desviación residual sigma en log equivale a los factores exp(-sigma) y exp(+sigma).
+# No es un intervalo predictivo.
+cat("Factores multiplicativos de una desviación residual: ",
+    round(100 * (exp(-sf_$sigma) - 1), 1), "% por debajo y +",
+    round(100 * (exp(sf_$sigma) - 1), 1), "% por encima del valor ajustado\n", sep = "")
 
 # Supuestos
 cat("\n=== 3. Supuestos ===\n")
@@ -110,8 +114,12 @@ cat("\n=== 4. Estabilidad entre años ===\n"); print(sens, row.names = FALSE)
 # 4. Predicción de 2019: referencia, regresión y random forest
 # -----------------------------------------------------------------------------
 # Se entrena con un año (2000 o 2010) y se predice la IMR de 2019 de cada país.
+# Es una evaluación CONDICIONAL: los modelos usan los predictores observados en el
+# año evaluado (2019), así que no es un pronóstico hecho solo con información pasada.
 # - Referencia: la IMR del año de entrenamiento (supone que no cambia).
-# - Regresión: variables elegidas SOLO con el año de entrenamiento.
+# - Regresión: variables elegidas SOLO con el año de entrenamiento. La predicción
+#   exp(yhat) estima la mediana condicional de la IMR (no la media), porque se
+#   retransforma desde la escala log sin corrección.
 # - Random forest: ranger con las 15 candidatas, 500 árboles, valores por defecto.
 metricas <- function(pred, real) c(MAE = mean(abs(pred - real)),
                                    RMSE = sqrt(mean((pred - real)^2)),
