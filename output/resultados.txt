@@ -12,7 +12,7 @@
           LE80   -0.225     0.031 -7.16  <0.001          -20.1
  pctBirths1519    0.038     0.006  5.93  <0.001            3.9
 n = 237 | R2 = 0.798 | R2 ajustado = 0.794 | sigma = 0.456 | F = 229.1 (gl 4 y 232), p = 2.5e-79
-Efecto típico del error: +/- 58 %
+Factores multiplicativos de una desviación residual: -36.6% por debajo y +57.8% por encima del valor ajustado
 
 === 3. Supuestos ===
 BreuschPagan_p.BP     ShapiroWilk_p           RESET_p           VIF_max 
